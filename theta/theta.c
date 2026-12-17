@@ -63,8 +63,16 @@ int main(argc,argv)
    */
 
   fid=fopen(*++argv,"r");
-  fscanf(fid,"%d",&n);
-  fscanf(fid,"%d",&m);
+  if (fid == NULL)
+    {
+      perror(*argv);
+      exit(1);
+    };
+  if ((fscanf(fid,"%d %d",&n,&m) != 2) || (n < 1) || (m < 0))
+    {
+      printf("error in input file.\n");
+      exit(1);
+    };
 
   printf("Graph is of size %d %d \n",n,m);
 
@@ -143,7 +151,12 @@ int main(argc,argv)
   for (i=2; i<=m+1; i++)
     {
       a[i]=0.0;
-      fscanf(fid,"%d %d",&start,&finish);
+      if ((fscanf(fid,"%d %d",&start,&finish) != 2) ||
+          (start < 1) || (start > n) || (finish < 1) || (finish > n))
+        {
+          printf("error in input file.\n");
+          exit(1);
+        };
       if (start > finish)
 	{
 	  temp=start;
