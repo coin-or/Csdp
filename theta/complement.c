@@ -41,14 +41,28 @@ int main(argc,argv)
    */
 
   fidin=fopen(*++argv,"r");
+  if (fidin == NULL)
+    {
+      perror(*argv);
+      exit(1);
+    };
   fidout=fopen(*++argv,"w");
+  if (fidout == NULL)
+    {
+      perror(*argv);
+      exit(1);
+    };
 
   /*
    * Get the size parameters.
    */
 
-  ret=fscanf(fidin,"%d",&n);
-  ret=fscanf(fidin,"%d",&m);
+  ret=fscanf(fidin,"%d %d",&n,&m);
+  if ((ret != 2) || (n < 1) || (m < 0))
+    {
+      printf("error in input file.\n");
+      exit(1);
+    };
 
   /*
    * Allocate the array.
@@ -74,7 +88,8 @@ int main(argc,argv)
   for (i=1; i<=m; i++)
     {
       ret=fscanf(fidin,"%d %d",&start,&finish);
-      if (ret != 2)
+      if ((ret != 2) || (start < 1) || (start > n) ||
+          (finish < 1) || (finish > n))
         {
           printf("error in input file.\n");
           exit(1);
